@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Language Flashcards — Flashcard + Quiz + Tracker</title>
+  <link rel="stylesheet" href="language.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <header>
+        <div>
+          <h1>Language Flashcards</h1>
+          <p class="lead">Flip cards, quiz yourself, and track progress — persists in your browser.</p>
+        </div>
+        <div class="mode-toggle">
+          <div class="chip" id="studyMode">Study</div>
+          <div class="chip" id="quizMode">Quiz</div>
+        </div>
+      </header>
+
+      <div class="flashwrap">
+        <div class="card" id="card">
+          <div class="card-inner">
+            <div class="card-face front" id="frontText"></div>
+            <div class="card-face back" id="backText"></div>
+          </div>
+          <div class="meta" id="cardMeta">0 / 0</div>
+        </div>
+
+        <footer class="controls">
+          <button class="btn secondary small" id="prevBtn">◀ Prev</button>
+          <button class="btn small" id="flipBtn">Flip</button>
+          <button class="btn secondary small" id="nextBtn">Next ▶</button>
+        </footer>
+
+        <div class="progress-section">
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div id="progressLabel" class="progress-label">0%</div>
+        </div>
+
+        <div id="quizArea" class="quiz-area" style="display:none;">
+          <div id="mcWrap">
+            <div class="mc-choices" id="mcChoices"></div>
+          </div>
+
+          <div id="typingWrap" style="display:none;">
+            <label for="typingAnswer">Type your answer</label>
+            <input id="typingAnswer" autocomplete="off" />
+            <div class="quiz-buttons">
+              <button class="btn" id="submitTyping">Submit</button>
+              <button class="btn secondary" id="skipTyping">Skip</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="studyNote" class="footer-note">
+          Tip: Click or press <strong>Flip</strong> to reveal the translation.
+          Switch to <strong>Quiz</strong> for multiple-choice and typing tests.
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel sidebar">
+      <div>
+        <label for="deckName">Deck name</label>
+        <input id="deckName" placeholder="My Spanish deck" />
+      </div>
+
+      <div class="input-row">
+        <input id="termIn" placeholder="Term (foreign)" />
+        <input id="defIn" placeholder="Definition (native)" />
+        <button class="btn small" id="addCardBtn">Add</button>
+      </div>
+
+      <div>
+        <label>Cards</label>
+        <div class="list" id="cardList"></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="label">Total</div><div class="val" id="statTotal">0</div></div>
+        <div class="stat"><div class="label">Mastered</div><div class="val" id="statMastered">0</div></div>
+        <div class="stat"><div class="label">Correct Today</div><div class="val" id="statCorrect">0</div></div>
+        <div class="stat"><div class="label">Streak</div><div class="val" id="statStreak">0</div></div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn small" id="resetStats">Reset Stats</button>
+        <button class="btn secondary small" id="exportBtn">Export</button>
+        <button class="btn secondary small" id="importBtn">Import</button>
+      </div>
+
+      <p class="note">
+        Study and Quiz modes, multiple-choice & typing quiz.
+        Progress saved to <strong>localStorage</strong>.
+      </p>
+    </aside>
+  </main>
+
+  <script src="language.js"></script>
+</body>
+</html>
